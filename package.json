@@ -1,0 +1,1 @@
+{"name":"sports-hq","version":"2.0.0","private":true,"type":"module","scripts":{"dev":"netlify dev","deploy":"netlify deploy --prod"},"devDependencies":{"netlify-cli":"^23.0.0"}}
