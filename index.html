@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sports HQ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SPORTS HQ</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#111a2c;--panel2:#18243a;--muted:#91a0b8;--text:#f5f7fb;--blue:#3478f6;--line:#26334b;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3764 0,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 17px calc(35px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 22px}.brand{font-size:25px;font-weight:900;letter-spacing:1.6px}.brand span{color:var(--gold)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}.trophy{font-size:30px}
+.datebar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin:0 3px 12px}
+.hero{background:linear-gradient(135deg,#1e3e73,#172747 60%,#182139);border:1px solid #38527d;border-radius:22px;padding:20px;box-shadow:0 15px 45px #0005}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#b8c9e7;font-weight:800}.hero h1{font-size:27px;line-height:1.08;margin:9px 0 8px}.hero p{color:#c5d2e8;font-size:13px;line-height:1.5;margin:0 0 17px}
+button{font:inherit;border:0;cursor:pointer}.run{width:100%;padding:16px;border-radius:13px;background:var(--gold);color:#171b26;font-weight:900;letter-spacing:.6px;font-size:14px;box-shadow:0 5px 0 #bd8d2b}.run:active{transform:translateY(2px);box-shadow:0 3px 0 #bd8d2b}
+.hint{font-size:11px;color:#b7c5dd;text-align:center;margin-top:12px}
+.section{margin-top:25px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}.sectionhead h2{font-size:15px;margin:0;letter-spacing:.4px}.sectionhead small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:88px;text-align:left;color:var(--text);display:flex;gap:11px;align-items:center}.tile .emoji{font-size:25px}.tile strong{display:block;font-size:12px;letter-spacing:.5px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.service{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px}.service strong{font-size:12px}.service small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:4px}
+.note{border:1px solid var(--line);background:#0e1728;border-radius:14px;padding:13px;color:var(--muted);font-size:11px;line-height:1.55}
+footer{text-align:center;color:#65738b;font-size:10px;margin:25px 0 5px;letter-spacing:.5px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{max-width:440px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.dialog h3{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px;line-height:1.5}.dialog .run{margin-top:10px}.secondary{background:var(--panel2);color:var(--text);width:100%;padding:13px;border-radius:12px;margin-top:10px;font-weight:700}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.services{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">SPORTS <span>HQ</span></div><div class="tag">YOUR DAILY SPORTS COMPANION</div></div><div class="trophy">🏆</div></header>
+<div class="datebar"><span id="today">SUNDAY · SYDNEY</span><span id="clock">AEDT</span></div>
+<section class="hero">
+<div class="eyebrow">YOUR DAILY LINE-UP</div>
+<h1>What's live<br>today?</h1>
+<p>One guide. All your subscriptions. No channel-hopping treasure hunt.</p>
+<button class="run" id="run">▶ &nbsp; RUN TODAY'S GUIDE</button>
+<div class="hint">Opens ChatGPT with your personalised live-sport search</div>
+</section>
+<section class="section">
+<div class="sectionhead"><h2>YOUR SPORTS</h2><small>Tap to run a focused guide</small></div>
+<div class="grid" id="sports">
+<button class="tile" data-sport="Football, including Premier League, Champions League, A-League and international football"><span class="emoji">⚽</span><span><strong>FOOTBALL</strong><small>Domestic & international</small></span></button>
+<button class="tile" data-sport="Motorsport, including Formula 1, Supercars, MotoGP and rally"><span class="emoji">🏎️</span><span><strong>MOTORSPORT</strong><small>F1, Supercars & more</small></span></button>
+<button class="tile" data-sport="Basketball, including NBL, WNBL, NBA and college basketball"><span class="emoji">🏀</span><span><strong>BASKETBALL</strong><small>NBL, NBA & more</small></span></button>
+<button class="tile" data-sport="Cricket, including international, Big Bash, Sheffield Shield and other live cricket"><span class="emoji">🏏</span><span><strong>CRICKET</strong><small>Test, BBL & more</small></span></button>
+<button class="tile" data-sport="Combat sports, including UFC, boxing and major fight cards"><span class="emoji">🥊</span><span><strong>FIGHT SPORTS</strong><small>UFC & boxing</small></span></button>
+<button class="tile" data-sport="Mountain biking, downhill, enduro, surfing, skateboarding and action sports"><span class="emoji">🚵</span><span><strong>MTB & ACTION</strong><small>Gravity & action sports</small></span></button>
+<button class="tile" data-sport="Rugby league and rugby union, including NRL, international rugby and club competitions"><span class="emoji">🏉</span><span><strong>RUGBY</strong><small>League & union</small></span></button>
+<button class="tile" data-sport="Tennis, including ATP, WTA and major tournaments"><span class="emoji">🎾</span><span><strong>TENNIS</strong><small>ATP, WTA & majors</small></span></button>
+<button class="tile" data-sport="American sports, including NFL, NHL, MLB and American college sport"><span class="emoji">🏈</span><span><strong>US SPORTS</strong><small>NFL, NHL & more</small></span></button>
+</div>
+</section>
+<section class="section">
+<div class="sectionhead"><h2>YOUR VIEWING SERVICES</h2><small>Australia</small></div>
+<div class="services">
+<div class="service"><strong>📡 Foxtel Go</strong><small>Full Sports pack, Fox Sports, Fox Cricket, ESPN</small></div>
+<div class="service"><strong>🎬 Stan Sport</strong><small>Stan subscription including Stan Sport</small></div>
+<div class="service"><strong>🪐 Disney+</strong><small>ESPN coverage available in your plan</small></div>
+<div class="service"><strong>⚽ Paramount+</strong><small>A-League and football coverage</small></div>
+<div class="service"><strong>📺 Free-to-air</strong><small>7, 9, 10, ABC, SBS and their streaming services</small></div>
+</div>
+</section>
+<section class="section">
+<div class="note"><strong style="color:#e7edf8">How this works</strong><br>Sports HQ is your launchpad. The Run button asks ChatGPT to research today's fixtures and Australian broadcast options using Sydney time. Streaming rights vary by event and round, so the guide should distinguish confirmed live coverage from replays or uncertain availability. This starter app does not independently fetch live schedules.</div>
+</section>
+<footer>SPORTS HQ · BUILT FOR THE COUCH, NOT THE CHANNEL GUIDE</footer>
+</main>
+<div class="modal" id="installModal"><div class="dialog"><h3>📲 Add Sports HQ to your Home Screen</h3><p>On iPhone, open this page in Safari, tap the Share icon, then choose <b>Add to Home Screen</b>. It will launch like an app.</p><button class="run" id="closeModal">GOT IT</button></div></div>
+<script>
+const services = "Foxtel Go with full Sports pack (Fox Sports, Fox Cricket and ESPN), Stan including Stan Sport, Disney+, Paramount+, and all Australian free-to-air channels and their streaming apps.";
+function promptFor(extra=""){
+  return `Run my Sports HQ guide for today. Use Sydney, Australia time (AEDT/AEST as appropriate). Research current fixtures and broadcast schedules across my subscriptions: ${services} Prioritise live events from now onwards, show exact local start times and the channel/app where coverage is confirmed, include niche sports as well as major competitions, and clearly label live coverage, replays and anything not independently verified. ${extra}`;
+}
+function launch(extra=""){
+  const url="https://chatgpt.com/?q="+encodeURIComponent(promptFor(extra));
+  window.open(url,"_blank");
+}
+document.getElementById("run").addEventListener("click",()=>launch());
+document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>launch("Focus especially on: "+b.dataset.sport+".")));
+const now=new Date();
+const dateFmt=new Intl.DateTimeFormat("en-AU",{weekday:"long",day:"numeric",month:"long",timeZone:"Australia/Sydney"});
+document.getElementById("today").textContent=dateFmt.format(now).toUpperCase()+" · SYDNEY";
+const tz=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",timeZoneName:"short"}).formatToParts(now).find(x=>x.type==="timeZoneName")?.value||"SYDNEY TIME";
+document.getElementById("clock").textContent=tz;
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+document.getElementById("closeModal").onclick=()=>document.getElementById("installModal").classList.remove("show");
+</script>
+</body></html>
